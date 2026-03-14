@@ -1,0 +1,186 @@
+.get-in-touch {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4f38d6 0%, #7c3aed 50%, #a855f7 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.get-in-touch__bg-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orb {
+  position: absolute;
+  width: 320px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.92;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.7));
+}
+
+.orb-left {
+  bottom: 8%;
+  left: -6%;
+  transform: rotate(-12deg);
+}
+
+.orb-right {
+  top: 12%;
+  right: -8%;
+  transform: rotate(14deg);
+}
+
+.get-in-touch__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+}
+
+.get-in-touch__arrow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 12px;
+}
+
+.get-in-touch__title {
+  font-size: clamp(40px, 7.5vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1.2px;
+  margin: 0 0 48px;
+}
+
+.get-in-touch__form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 240px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 16px 18px;
+  font-size: 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 14px;
+  color: white;
+  transition: all 0.22s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.38);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.45);
+  background: rgba(255,255,255,0.11);
+  box-shadow: 0 0 0 4px rgba(168,85,247,0.22);
+}
+
+.form-group textarea {
+  min-height: 138px;
+  resize: vertical;
+}
+
+.submit-btn {
+  margin-top: 12px;
+  padding: 18px 40px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: white;
+  background: linear-gradient(90deg, #0a0a0a, #0d0d0e);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.28s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(168,85,247,0.4);
+  background: linear-gradient(90deg, #7c3aed, #c084fc);
+}
+
+.lightning {
+  font-size: 19px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 680px) {
+  .get-in-touch {
+    padding: 60px 16px;
+  }
+
+  .orb {
+    width: 220px;
+  }
+
+  .orb-left {
+    bottom: 5%;
+    left: -12%;
+  }
+
+  .orb-right {
+    top: 8%;
+    right: -14%;
+  }
+
+  .get-in-touch__title {
+    font-size: 38px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 28px;
+  }
+}

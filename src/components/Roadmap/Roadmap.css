@@ -1,0 +1,245 @@
+/* ===================================================
+   Roadmap Section
+   =================================================== */
+.roadmap-section {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: #0a0a0a;
+  padding: 60px 60px 60px 60px;
+  overflow: hidden;
+  min-height: 580px;
+}
+
+/* ─── Background SVG – centered, behind everything ── */
+.roadmap-bg-svg {
+  position: absolute;
+  top: 50%;
+  left: 38%;
+  transform: translate(-50%, -50%);
+  width: 55%;
+  height: auto;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  object-fit: contain;
+}
+
+/* ─── Left Panel ─────────────────────────────────── */
+.roadmap-left {
+  flex: 0 0 40%;
+  max-width: 40%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding-right: 0;
+}
+
+/* Badge */
+.roadmap-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 20px;
+}
+
+.roadmap-badge__arrow {
+  font-size: 8px;
+  color: #7c3aed;
+}
+
+/* Heading */
+.roadmap-heading {
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin: 0 0 0;
+  max-width: 340px;
+}
+
+/* 3-D object image – sits on top of the bg SVG */
+.roadmap-3d-img {
+  width: 100%;
+  max-width: 300px;
+  object-fit: contain;
+  margin-top: 30px;
+  margin-left: -20px;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.8));
+}
+
+/* ─── Timeline Column ────────────────────────────── */
+.roadmap-timeline {
+  flex: 0 0 60%;
+  max-width: 60%;
+  position: relative;
+  display: flex;
+  z-index: 2;
+  /* full height of the section */
+  align-self: stretch;
+}
+
+/* Thin vertical purple/indigo line */
+.roadmap-timeline__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* ~45% from the left of the 60% timeline column
+     = roughly 27% of total section width — matches screenshot */
+  left: 45%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #5b4fe9 8%,
+    #5b4fe9 92%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+/* ─── Event columns ─────────────────────────────── */
+.roadmap-events {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+}
+
+/* Left events – to the LEFT of the line, text right-aligned */
+.roadmap-events--left {
+  left: 0;
+  width: 45%;
+  padding-right: 22px;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+/* Right events – to the RIGHT of the line, text left-aligned */
+.roadmap-events--right {
+  left: 45%;
+  padding-left: 26px;
+  width: 55%;
+  align-items: flex-start;
+  justify-content: space-around;
+}
+
+/* Individual event block */
+.roadmap-event {
+  position: relative;
+}
+
+/* Dots on the line */
+.roadmap-event--left::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -25px;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5b4fe9;
+  box-shadow: 0 0 8px rgba(91, 79, 233, 0.9);
+}
+
+.roadmap-event--right::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -29px;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5b4fe9;
+  box-shadow: 0 0 8px rgba(91, 79, 233, 0.9);
+}
+
+/* Date label */
+.roadmap-event__date {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.38);
+  text-transform: uppercase;
+  margin: 0 0 5px;
+}
+
+/* Left event alignment */
+.roadmap-event--left .roadmap-event__date,
+.roadmap-event--left .roadmap-event__title {
+  text-align: right;
+}
+
+/* Right event alignment */
+.roadmap-event--right .roadmap-event__date,
+.roadmap-event--right .roadmap-event__title {
+  text-align: left;
+}
+
+/* Title */
+.roadmap-event__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+  margin: 0;
+  max-width: 155px;
+}
+
+/* ─── Responsive ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .roadmap-section {
+    flex-direction: column;
+    padding: 60px 24px;
+  }
+
+  .roadmap-left,
+  .roadmap-timeline {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .roadmap-timeline {
+    height: 500px;
+    margin-top: 40px;
+  }
+
+  .roadmap-3d-img {
+    max-width: 200px;
+  }
+
+  .roadmap-bg-svg {
+    left: 50%;
+    top: 60%;
+    width: 80%;
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 560px) {
+  .roadmap-heading {
+    font-size: 26px;
+  }
+
+  .roadmap-event__title {
+    font-size: 11px;
+  }
+
+  .roadmap-event__date {
+    font-size: 9px;
+  }
+}
